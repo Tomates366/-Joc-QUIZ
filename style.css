@@ -1,53 +1,672 @@
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
+:root {
+    --fondo-oscuro: #101a3a;
+    --fondo-tarjeta: #172554;
+    --azul-elemento: #253b80;
+    --morado-fondo: #6c4dff;
+    --turquesa: #18c3d6;
+    --azul-brillante: #2684ff;
+    --dorado: #ffc857;
+    --morado-tienda: #8b5cf6;
+    --amarillo-puntos: #ffd93d;
+    --verde: #35d07f;
+    --rojo: #ff5c70;
+    --blanco: #ffffff;
+    --texto-secundario: #c7d2fe;
+    --gris-bloqueado: #64748b;
 }
 
-body{
-    font-family:Arial, sans-serif;
-    background:#f4f4f4;
-    padding:20px;
-    text-align:center;
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
-h1{
-    margin-bottom:20px;
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: var(--blanco);
+    background-color: var(--fondo-oscuro);
+    font-family: "Poppins", sans-serif;
 }
 
-button{
-    padding:10px 20px;
-    margin:10px;
-    border:none;
-    background:#2563eb;
-    color:white;
-    cursor:pointer;
-    border-radius:8px;
+button {
+    font: inherit;
 }
 
-button:hover{
-    background:#1d4ed8;
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid var(--amarillo-puntos);
+    outline-offset: 3px;
 }
 
-#quiz,
-#resultado{
-    margin-top:30px;
+.juego {
+    position: relative;
+    min-height: 100vh;
+    padding: 24px 32px 125px;
+    overflow: hidden;
+    background:
+        linear-gradient(
+            135deg,
+            var(--fondo-oscuro) 0%,
+            #253b80 55%,
+            var(--morado-fondo) 100%
+        );
 }
 
-#info{
-    display:flex;
-    justify-content:space-around;
-    margin-bottom:20px;
-    font-size:18px;
+/* DECORACIÓN */
+
+.decoracion {
+    position: absolute;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.08;
 }
 
-#respuestas{
-    display:flex;
-    flex-direction:column;
-    gap:10px;
-    margin-top:20px;
+.interrogacion {
+    color: white;
+    font-family: "Fredoka", sans-serif;
+    font-size: 190px;
+    font-weight: 700;
 }
 
-.oculto{
-    display:none;
+.interrogacion-1 {
+    top: 120px;
+    left: 3%;
+    transform: rotate(-15deg);
+}
+
+.interrogacion-2 {
+    right: 3%;
+    bottom: 130px;
+    transform: rotate(12deg);
+}
+
+.circulo {
+    border: 20px solid white;
+    border-radius: 50%;
+}
+
+.circulo-1 {
+    top: 180px;
+    right: 16%;
+    width: 120px;
+    height: 120px;
+}
+
+.circulo-2 {
+    bottom: 180px;
+    left: 14%;
+    width: 80px;
+    height: 80px;
+}
+
+/* CABECERA */
+
+.cabecera {
+    position: relative;
+    z-index: 5;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    width: 100%;
+    min-height: 80px;
+    padding: 16px 20px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    background-color: rgba(23, 37, 84, 0.9);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+.boton-configuracion {
+    width: 48px;
+    height: 48px;
+    border: none;
+    border-radius: 14px;
+    color: var(--blanco);
+    background-color: var(--azul-elemento);
+    cursor: pointer;
+    font-size: 22px;
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+.boton-configuracion:hover {
+    background-color: var(--azul-brillante);
+    transform: rotate(20deg);
+}
+
+.titulo-juego {
+    margin-left: 18px;
+}
+
+.titulo-juego h1 {
+    font-family: "Fredoka", sans-serif;
+    font-size: 30px;
+    line-height: 1;
+}
+
+.titulo-juego p {
+    margin-top: 5px;
+    color: var(--texto-secundario);
+    font-size: 13px;
+}
+
+.marcador-puntos {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 190px;
+    padding: 12px 16px;
+    border-radius: 14px;
+    color: var(--amarillo-puntos);
+    background-color: var(--azul-elemento);
+    font-weight: 600;
+}
+
+.icono-moneda {
+    font-size: 20px;
+}
+
+/* PANTALLAS */
+
+.pantalla {
+    position: relative;
+    z-index: 2;
+    display: none;
+    width: 100%;
+    min-height: 620px;
+    padding: 55px 20px 20px;
+}
+
+.pantalla.activa {
+    display: flex;
+}
+
+#menu-principal {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+}
+
+#pantalla-preguntas {
+    align-items: center;
+    justify-content: center;
+}
+
+.pantalla-con-titulo {
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.encabezado-seccion {
+    width: min(1060px, 100%);
+    margin: 0 auto 30px;
+}
+
+.encabezado-seccion h2 {
+    font-family: "Fredoka", sans-serif;
+    font-size: 34px;
+}
+
+.encabezado-seccion p {
+    margin-top: 4px;
+    color: var(--texto-secundario);
+    font-size: 16px;
+}
+
+/* MENÚ PRINCIPAL */
+
+.boton-jugar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: min(400px, 100%);
+    min-height: 150px;
+    padding: 20px;
+    border: none;
+    border-radius: 28px;
+    color: white;
+    background:
+        linear-gradient(
+            135deg,
+            var(--turquesa),
+            var(--azul-brillante)
+        );
+    box-shadow: 0 12px 32px rgba(24, 195, 214, 0.3);
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.boton-jugar:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 18px 38px rgba(24, 195, 214, 0.4);
+}
+
+.icono-jugar {
+    font-size: 30px;
+}
+
+.texto-jugar {
+    font-family: "Fredoka", sans-serif;
+    font-size: 36px;
+    font-weight: 700;
+}
+
+.descripcion-jugar {
+    font-size: 14px;
+    opacity: 0.85;
+}
+
+.tarjeta-progreso {
+    width: min(400px, 100%);
+    padding: 22px;
+    border-radius: 20px;
+    background-color: var(--fondo-tarjeta);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+.cabecera-progreso {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.cabecera-progreso h2 {
+    font-size: 16px;
+}
+
+.cabecera-progreso p {
+    margin: 5px 0 18px;
+    color: var(--texto-secundario);
+    font-size: 14px;
+}
+
+/* BARRAS DE PROGRESO */
+
+.barra-progreso {
+    width: 100%;
+    height: 11px;
+    overflow: hidden;
+    border-radius: 20px;
+    background-color: var(--azul-elemento);
+}
+
+.barra-relleno {
+    width: 0%;
+    height: 100%;
+    border-radius: inherit;
+    background-color: var(--verde);
+    transition: width 0.4s ease;
+}
+
+/* PREGUNTAS */
+
+.tarjeta-pregunta {
+    width: min(800px, 100%);
+    min-height: 500px;
+    padding: 40px;
+    border-radius: 24px;
+    background-color: var(--fondo-tarjeta);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+.numero-pregunta {
+    color: var(--texto-secundario);
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.tarjeta-pregunta h2 {
+    margin: 16px 0 32px;
+    font-family: "Fredoka", sans-serif;
+    font-size: 28px;
+}
+
+.respuestas {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.boton-respuesta {
+    min-height: 70px;
+    padding: 15px 20px;
+    border: 2px solid transparent;
+    border-radius: 16px;
+    color: var(--blanco);
+    background-color: var(--azul-elemento);
+    cursor: pointer;
+    font-size: 17px;
+    font-weight: 600;
+    text-align: left;
+    transition:
+        transform 0.2s,
+        border-color 0.2s,
+        background-color 0.2s;
+}
+
+.boton-respuesta:hover:not(:disabled) {
+    border-color: var(--turquesa);
+    background-color: var(--azul-brillante);
+    transform: translateY(-2px);
+}
+
+.boton-respuesta.correcta {
+    background-color: var(--verde);
+}
+
+.boton-respuesta.incorrecta {
+    background-color: var(--rojo);
+}
+
+.boton-respuesta:disabled {
+    cursor: default;
+}
+
+.resultado {
+    min-height: 28px;
+    margin-top: 22px;
+    text-align: center;
+    font-weight: 600;
+}
+
+.resultado.correcto {
+    color: var(--verde);
+}
+
+.resultado.incorrecto {
+    color: var(--rojo);
+}
+
+.boton-siguiente {
+    display: block;
+    width: 250px;
+    max-width: 100%;
+    min-height: 56px;
+    margin: 15px auto 0;
+    border: none;
+    border-radius: 16px;
+    color: var(--blanco);
+    background-color: var(--turquesa);
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.boton-siguiente:disabled {
+    cursor: not-allowed;
+    opacity: 0.4;
+}
+
+.boton-siguiente:not(:disabled):hover {
+    background-color: var(--azul-brillante);
+}
+
+/* LOGROS Y TIENDA */
+
+.rejilla-tarjetas {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 340px));
+    justify-content: center;
+    gap: 20px;
+    width: 100%;
+}
+
+.tarjeta {
+    display: flex;
+    flex-direction: column;
+    min-height: 220px;
+    padding: 22px;
+    border-radius: 20px;
+    background-color: var(--fondo-tarjeta);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+.tarjeta h3 {
+    margin-bottom: 15px;
+    font-family: "Fredoka", sans-serif;
+    font-size: 22px;
+}
+
+.tarjeta p {
+    margin-bottom: 18px;
+    color: var(--texto-secundario);
+    font-size: 14px;
+}
+
+.logro strong {
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.logro .barra-progreso {
+    margin-bottom: 20px;
+}
+
+.recompensa {
+    margin-top: auto;
+    color: var(--dorado);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.producto {
+    min-height: 250px;
+}
+
+.precio {
+    margin-top: auto;
+    margin-bottom: 15px;
+    color: var(--amarillo-puntos);
+    font-weight: 600;
+}
+
+.boton-comprar {
+    width: 180px;
+    max-width: 100%;
+    min-height: 48px;
+    border: none;
+    border-radius: 14px;
+    color: white;
+    background-color: var(--morado-tienda);
+    cursor: pointer;
+    font-weight: 600;
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+.boton-comprar:hover {
+    background-color: var(--morado-fondo);
+    transform: translateY(-2px);
+}
+
+.mensaje-tienda {
+    min-height: 25px;
+    margin: -15px auto 18px;
+    color: var(--amarillo-puntos);
+    font-weight: 600;
+    text-align: center;
+}
+
+/* MENÚ INFERIOR */
+
+.menu-inferior {
+    position: absolute;
+    z-index: 10;
+    bottom: 25px;
+    left: 50%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    width: min(700px, calc(100% - 40px));
+    min-height: 90px;
+    padding: 13px;
+    border-radius: 24px;
+    background-color: var(--fondo-tarjeta);
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.35);
+    transform: translateX(-50%);
+}
+
+.boton-menu {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 64px;
+    padding: 10px;
+    border: none;
+    border-radius: 18px;
+    color: white;
+    background-color: transparent;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.boton-menu:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    transform: translateY(-2px);
+}
+
+.boton-menu.activo-preguntas {
+    background-color: var(--turquesa);
+}
+
+.boton-menu.activo-logros {
+    color: var(--fondo-oscuro);
+    background-color: var(--dorado);
+}
+
+.boton-menu.activo-tienda {
+    background-color: var(--morado-tienda);
+}
+
+/* CONFIGURACIÓN */
+
+.modal {
+    position: fixed;
+    z-index: 50;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background-color: rgba(5, 10, 30, 0.75);
+}
+
+.modal.oculto {
+    display: none;
+}
+
+.contenido-modal {
+    position: relative;
+    width: min(400px, 100%);
+    padding: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 22px;
+    background-color: var(--fondo-tarjeta);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+}
+
+.contenido-modal h2 {
+    margin-bottom: 25px;
+    font-family: "Fredoka", sans-serif;
+}
+
+.cerrar-modal {
+    position: absolute;
+    top: 14px;
+    right: 18px;
+    border: none;
+    color: white;
+    background: transparent;
+    cursor: pointer;
+    font-size: 30px;
+}
+
+.opcion-configuracion {
+    display: flex;
+    justify-content: space-between;
+    margin: 18px 0;
+}
+
+.opcion-configuracion input {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--turquesa);
+}
+
+.boton-reiniciar {
+    width: 100%;
+    min-height: 48px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 14px;
+    color: white;
+    background-color: var(--rojo);
+    cursor: pointer;
+    font-weight: 600;
+}
+
+/* ADAPTACIÓN PARA MÓVIL */
+
+@media (max-width: 900px) {
+    .juego {
+        padding: 15px 15px 125px;
+    }
+
+    .cabecera {
+        grid-template-columns: auto 1fr;
+    }
+
+    .marcador-puntos {
+        grid-column: 1 / -1;
+        justify-content: center;
+        width: 100%;
+        margin-top: 15px;
+    }
+
+    .pantalla {
+        padding: 35px 0 20px;
+    }
+
+    .rejilla-tarjetas {
+        grid-template-columns: 1fr;
+    }
+
+    .tarjeta {
+        width: 100%;
+    }
+}
+
+@media (max-width: 650px) {
+    .titulo-juego h1 {
+        font-size: 23px;
+    }
+
+    .titulo-juego p {
+        font-size: 11px;
+    }
+
+    .respuestas {
+        grid-template-columns: 1fr;
+    }
+
+    .tarjeta-pregunta {
+        padding: 25px 20px;
+    }
+
+    .tarjeta-pregunta h2 {
+        font-size: 23px;
+    }
+
+    .menu-inferior {
+        gap: 5px;
+        padding: 8px;
+    }
+
+    .boton-menu {
+        flex-direction: column;
+        gap: 3px;
+        font-size: 11px;
+    }
 }

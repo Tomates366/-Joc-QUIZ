@@ -1,193 +1,395 @@
-const preguntas = {
-    programacion: [
-        {
-            pregunta: "¿Qué significa HTML?",
-            opciones: [
-                "HyperText Markup Language",
-                "High Transfer Machine Language",
-                "Home Tool Markup Language",
-                "Hyper Tool Machine Language"
-            ],
-            correcta: 0
-        },
-        {
-            pregunta: "¿Qué lenguaje se ejecuta en el navegador?",
-            opciones: [
-                "Java",
-                "Python",
-                "JavaScript",
-                "C++"
-            ],
-            correcta: 2
-        }
-    ],
+const preguntas = [
+    {
+        pregunta: "¿Cuál es la capital de Francia?",
+        respuestas: ["Madrid", "París", "Roma", "Lisboa"],
+        correcta: 1
+    },
+    {
+        pregunta: "¿Cuál de estos lenguajes se utiliza para dar estilo a una web?",
+        respuestas: ["HTML", "CSS", "Java", "SQL"],
+        correcta: 1
+    },
+    {
+        pregunta: "¿Qué etiqueta se utiliza para crear un enlace en HTML?",
+        respuestas: ["<p>", "<img>", "<a>", "<h1>"],
+        correcta: 2
+    },
+    {
+        pregunta: "¿JavaScript permite añadir interactividad a una página web?",
+        respuestas: ["Verdadero", "Falso"],
+        correcta: 0
+    },
+    {
+        pregunta: "¿Cuál de estos elementos se utiliza para guardar datos en SQL?",
+        respuestas: ["Una tabla", "Un color", "Un botón", "Una imagen"],
+        correcta: 0
+    }
+];
 
-    videojuegos: [
-        {
-            pregunta: "¿Quién creó Minecraft?",
-            opciones: [
-                "Notch",
-                "Valve",
-                "Nintendo",
-                "Sony"
-            ],
-            correcta: 0
-        },
-        {
-            pregunta: "¿Cuál es la mascota de Nintendo?",
-            opciones: [
-                "Link",
-                "Mario",
-                "Kirby",
-                "Pikachu"
-            ],
-            correcta: 1
-        }
-    ],
+let puntos = 125.50;
+let preguntaActual = 0;
+let respuestasCorrectas = 0;
+let respuestasContestadas = 0;
+let rachaActual = 0;
+let respuestaSeleccionada = false;
 
-    cultura: [
-        {
-            pregunta: "¿Capital de España?",
-            opciones: [
-                "Barcelona",
-                "Madrid",
-                "Valencia",
-                "Sevilla"
-            ],
-            correcta: 1
-        },
-        {
-            pregunta: "¿Cuántos continentes existen?",
-            opciones: [
-                "5",
-                "6",
-                "7",
-                "8"
-            ],
-            correcta: 2
-        }
-    ]
-};
+let puntosDoblesRestantes = 0;
+let eliminarRespuestaDisponible = 0;
+let segundaOportunidadDisponible = 0;
 
-let categoriaActual;
-let preguntaActual;
-let puntos;
-let tiempo;
-let temporizador;
+const pantallas = document.querySelectorAll(".pantalla");
+const botonesMenu = document.querySelectorAll(".boton-menu");
 
-function iniciarJuego(categoria){
+const elementoPuntos = document.getElementById("puntos");
+const numeroPregunta = document.getElementById("numero-pregunta");
+const textoPregunta = document.getElementById("texto-pregunta");
+const contenedorRespuestas = document.getElementById("contenedor-respuestas");
+const resultado = document.getElementById("resultado");
+const botonSiguiente = document.getElementById("boton-siguiente");
 
-    categoriaActual = preguntas[categoria];
-    preguntaActual = 0;
-    puntos = 0;
+const mensajeTienda = document.getElementById("mensaje-tienda");
 
-    document.getElementById("inicio").classList.add("oculto");
-    document.getElementById("resultado").classList.add("oculto");
-    document.getElementById("quiz").classList.remove("oculto");
+const modalConfiguracion = document.getElementById("modal-configuracion");
+const botonConfiguracion = document.getElementById("boton-configuracion");
+const cerrarConfiguracion = document.getElementById("cerrar-configuracion");
+const botonReiniciar = document.getElementById("boton-reiniciar");
 
-    mostrarPregunta();
+function actualizarPuntos() {
+    elementoPuntos.textContent = puntos.toFixed(2).replace(".", ",");
 }
 
-function mostrarPregunta(){
+function mostrarPantalla(idPantalla) {
+    pantallas.forEach(function (pantalla) {
+        pantalla.classList.remove("activa");
+    });
 
-    if(preguntaActual >= categoriaActual.length){
-        terminarJuego();
+    const pantallaSeleccionada = document.getElementById(idPantalla);
+
+    if (pantallaSeleccionada) {
+        pantallaSeleccionada.classList.add("activa");
+    }
+
+    actualizarMenuActivo(idPantalla);
+}
+
+function actualizarMenuActivo(idPantalla) {
+    botonesMenu.forEach(function (boton) {
+        boton.classList.remove(
+            "activo-preguntas",
+            "activo-logros",
+            "activo-tienda"
+        );
+    });
+
+    if (idPantalla === "pantalla-preguntas") {
+        document
+            .getElementById("menu-preguntas")
+            .classList.add("activo-preguntas");
+    }
+
+    if (idPantalla === "pantalla-logros") {
+        document
+            .getElementById("menu-logros")
+            .classList.add("activo-logros");
+    }
+
+    if (idPantalla === "pantalla-tienda") {
+        document
+            .getElementById("menu-tienda")
+            .classList.add("activo-tienda");
+    }
+}
+
+function mostrarPregunta() {
+    respuestaSeleccionada = false;
+    botonSiguiente.disabled = true;
+
+    resultado.textContent = "";
+    resultado.className = "resultado";
+
+    const pregunta = preguntas[preguntaActual];
+
+    numeroPregunta.textContent =
+        "Pregunta " +
+        (preguntaActual + 1) +
+        " de " +
+        preguntas.length;
+
+    textoPregunta.textContent = pregunta.pregunta;
+    contenedorRespuestas.innerHTML = "";
+
+    pregunta.respuestas.forEach(function (respuesta, indice) {
+        const boton = document.createElement("button");
+
+        boton.type = "button";
+        boton.className = "boton-respuesta";
+
+        const letra = String.fromCharCode(65 + indice);
+        boton.textContent = letra + ". " + respuesta;
+
+        boton.addEventListener("click", function () {
+            comprobarRespuesta(indice, boton);
+        });
+
+        contenedorRespuestas.appendChild(boton);
+    });
+
+    aplicarEliminarRespuesta();
+}
+
+function aplicarEliminarRespuesta() {
+    if (eliminarRespuestaDisponible <= 0) {
         return;
     }
 
-    const pregunta = categoriaActual[preguntaActual];
+    const pregunta = preguntas[preguntaActual];
+    const botones = Array.from(
+        contenedorRespuestas.querySelectorAll(".boton-respuesta")
+    );
 
-    document.getElementById("pregunta").textContent =
-        pregunta.pregunta;
+    const indicesIncorrectos = pregunta.respuestas
+        .map(function (_, indice) {
+            return indice;
+        })
+        .filter(function (indice) {
+            return indice !== pregunta.correcta;
+        });
 
-    const contenedor =
-        document.getElementById("respuestas");
+    const indiceAleatorio =
+        indicesIncorrectos[
+            Math.floor(Math.random() * indicesIncorrectos.length)
+        ];
 
-    contenedor.innerHTML = "";
-
-    pregunta.opciones.forEach((opcion, indice)=>{
-
-        const boton =
-            document.createElement("button");
-
-        boton.textContent = opcion;
-
-        boton.onclick = () =>
-            responder(indice);
-
-        contenedor.appendChild(boton);
-    });
-
-    iniciarTemporizador();
+    botones[indiceAleatorio].style.visibility = "hidden";
+    eliminarRespuestaDisponible--;
 }
 
-function responder(indice){
-
-    clearInterval(temporizador);
-
-    if(
-        indice ===
-        categoriaActual[preguntaActual].correcta
-    ){
-        puntos++;
+function comprobarRespuesta(indiceElegido, botonElegido) {
+    if (respuestaSeleccionada) {
+        return;
     }
 
-    document.getElementById("puntos").textContent =
-        puntos;
+    const pregunta = preguntas[preguntaActual];
+    const botones = contenedorRespuestas.querySelectorAll(".boton-respuesta");
 
+    if (
+        indiceElegido !== pregunta.correcta &&
+        segundaOportunidadDisponible > 0
+    ) {
+        botonElegido.classList.add("incorrecta");
+        botonElegido.disabled = true;
+
+        segundaOportunidadDisponible--;
+
+        resultado.textContent =
+            "Respuesta incorrecta. Tienes una segunda oportunidad.";
+        resultado.className = "resultado incorrecto";
+
+        return;
+    }
+
+    respuestaSeleccionada = true;
+    respuestasContestadas++;
+
+    botones.forEach(function (boton, indice) {
+        boton.disabled = true;
+
+        if (indice === pregunta.correcta) {
+            boton.classList.add("correcta");
+        }
+    });
+
+    if (indiceElegido === pregunta.correcta) {
+        botonElegido.classList.add("correcta");
+
+        let puntosGanados = 1;
+
+        if (puntosDoblesRestantes > 0) {
+            puntosGanados = 2;
+            puntosDoblesRestantes--;
+        }
+
+        puntos += puntosGanados;
+        respuestasCorrectas++;
+        rachaActual++;
+
+        resultado.textContent =
+            "¡Respuesta correcta! +" +
+            puntosGanados.toFixed(2).replace(".", ",") +
+            " puntos";
+
+        resultado.className = "resultado correcto";
+    } else {
+        botonElegido.classList.add("incorrecta");
+
+        rachaActual = 0;
+
+        if (puntosDoblesRestantes > 0) {
+            puntosDoblesRestantes--;
+        }
+
+        resultado.textContent = "Respuesta incorrecta";
+        resultado.className = "resultado incorrecto";
+    }
+
+    actualizarPuntos();
+    actualizarProgresos();
+
+    botonSiguiente.disabled = false;
+}
+
+function siguientePregunta() {
     preguntaActual++;
+
+    if (preguntaActual >= preguntas.length) {
+        preguntaActual = 0;
+
+        resultado.textContent =
+            "Has terminado el cuestionario. Vuelves a empezar.";
+    }
 
     mostrarPregunta();
 }
 
-function iniciarTemporizador(){
+function actualizarProgresos() {
+    const porcentajePrincipal = Math.min(
+        (respuestasContestadas / preguntas.length) * 100,
+        100
+    );
 
-    clearInterval(temporizador);
+    document.getElementById("barra-principal").style.width =
+        porcentajePrincipal + "%";
 
-    tiempo = 20;
+    document.getElementById("porcentaje-principal").textContent =
+        Math.round(porcentajePrincipal) + " %";
 
-    document.getElementById("tiempo").textContent =
-        tiempo;
+    document.getElementById("texto-progreso-principal").textContent =
+        Math.min(respuestasContestadas, preguntas.length) +
+        " de " +
+        preguntas.length +
+        " preguntas respondidas";
 
-    temporizador = setInterval(()=>{
+    actualizarLogro(
+        "progreso-principiante",
+        "barra-principiante",
+        respuestasCorrectas,
+        10
+    );
 
-        tiempo--;
+    actualizarLogro(
+        "progreso-racha",
+        "barra-racha",
+        rachaActual,
+        5
+    );
 
-        document.getElementById("tiempo").textContent =
-            tiempo;
-
-        if(tiempo <= 0){
-
-            clearInterval(temporizador);
-
-            preguntaActual++;
-
-            mostrarPregunta();
-        }
-
-    },1000);
+    actualizarLogro(
+        "progreso-experto",
+        "barra-experto",
+        respuestasCorrectas,
+        100
+    );
 }
 
-function terminarJuego(){
+function actualizarLogro(idTexto, idBarra, progreso, objetivo) {
+    const progresoVisible = Math.min(progreso, objetivo);
+    const porcentaje = (progresoVisible / objetivo) * 100;
 
-    clearInterval(temporizador);
+    document.getElementById(idTexto).textContent =
+        "Progreso: " + progresoVisible + "/" + objetivo;
 
-    document.getElementById("quiz")
-        .classList.add("oculto");
-
-    document.getElementById("resultado")
-        .classList.remove("oculto");
-
-    document.getElementById("textoResultado")
-        .textContent =
-        `Has conseguido ${puntos} puntos de ${categoriaActual.length}`;
+    document.getElementById(idBarra).style.width =
+        porcentaje + "%";
 }
 
-function reiniciarJuego(){
+function comprarProducto(producto, precio) {
+    if (puntos < precio) {
+        mensajeTienda.textContent =
+            "No tienes suficientes puntos para comprar esta mejora.";
 
-    document.getElementById("resultado")
-        .classList.add("oculto");
+        mensajeTienda.style.color = "#ff5c70";
+        return;
+    }
 
-    document.getElementById("inicio")
-        .classList.remove("oculto");
+    puntos -= precio;
+
+    if (producto === "Puntos dobles") {
+        puntosDoblesRestantes += 5;
+    }
+
+    if (producto === "Eliminar respuesta") {
+        eliminarRespuestaDisponible++;
+    }
+
+    if (producto === "Segunda oportunidad") {
+        segundaOportunidadDisponible++;
+    }
+
+    actualizarPuntos();
+
+    mensajeTienda.textContent =
+        "Has comprado: " + producto + ".";
+
+    mensajeTienda.style.color = "#35d07f";
 }
+
+function reiniciarPartida() {
+    puntos = 125.50;
+    preguntaActual = 0;
+    respuestasCorrectas = 0;
+    respuestasContestadas = 0;
+    rachaActual = 0;
+
+    puntosDoblesRestantes = 0;
+    eliminarRespuestaDisponible = 0;
+    segundaOportunidadDisponible = 0;
+
+    actualizarPuntos();
+    actualizarProgresos();
+    mostrarPregunta();
+
+    modalConfiguracion.classList.add("oculto");
+    mostrarPantalla("menu-principal");
+}
+
+document.getElementById("boton-jugar").addEventListener("click", function () {
+    mostrarPantalla("pantalla-preguntas");
+});
+
+botonesMenu.forEach(function (boton) {
+    boton.addEventListener("click", function () {
+        const pantallaDestino = boton.dataset.pantalla;
+        mostrarPantalla(pantallaDestino);
+    });
+});
+
+botonSiguiente.addEventListener("click", siguientePregunta);
+
+document.querySelectorAll(".boton-comprar").forEach(function (boton) {
+    boton.addEventListener("click", function () {
+        const producto = boton.dataset.producto;
+        const precio = Number(boton.dataset.precio);
+
+        comprarProducto(producto, precio);
+    });
+});
+
+botonConfiguracion.addEventListener("click", function () {
+    modalConfiguracion.classList.remove("oculto");
+});
+
+cerrarConfiguracion.addEventListener("click", function () {
+    modalConfiguracion.classList.add("oculto");
+});
+
+modalConfiguracion.addEventListener("click", function (evento) {
+    if (evento.target === modalConfiguracion) {
+        modalConfiguracion.classList.add("oculto");
+    }
+});
+
+botonReiniciar.addEventListener("click", reiniciarPartida);
+
+actualizarPuntos();
+actualizarProgresos();
+mostrarPregunta();

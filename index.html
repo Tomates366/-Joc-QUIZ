@@ -3,58 +3,331 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Quiz Master</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-    <!-- Pantalla inicial -->
-    <section id="inicio">
-        <h1>QUIZ MASTER</h1>
+    <main class="juego">
 
-        <h2>Selecciona una categoría</h2>
+        <!-- Decoración del fondo -->
+        <div class="decoracion interrogacion interrogacion-1">?</div>
+        <div class="decoracion interrogacion interrogacion-2">?</div>
+        <div class="decoracion circulo circulo-1"></div>
+        <div class="decoracion circulo circulo-2"></div>
 
-        <button onclick="iniciarJuego('programacion')">
-            Programación
-        </button>
+        <!-- CABECERA -->
+        <header class="cabecera">
 
-        <button onclick="iniciarJuego('videojuegos')">
-            Videojuegos
-        </button>
+            <button class="boton-configuracion" id="boton-configuracion" type="button" aria-label="Configuración">
+                ⚙️
+            </button>
 
-        <button onclick="iniciarJuego('cultura')">
-            Cultura General
-        </button>
-    </section>
+            <div class="titulo-juego">
+                <h1>QUIZ MASTER</h1>
+                <p>Responde, consigue puntos y mejora</p>
+            </div>
 
-    <!-- Juego -->
-    <section id="quiz" class="oculto">
+            <div class="marcador-puntos">
+                <span class="icono-moneda">🪙</span>
+                <span id="puntos">125,50</span>
+                <span>puntos</span>
+            </div>
 
-        <div id="info">
-            <span>Puntos: <span id="puntos">0</span></span>
-            <span>Tiempo: <span id="tiempo">20</span></span>
+        </header>
+
+        <!-- MENÚ PRINCIPAL -->
+        <section class="pantalla activa" id="menu-principal">
+
+            <button class="boton-jugar" id="boton-jugar" type="button">
+                <span class="icono-jugar">❓</span>
+                <span class="texto-jugar">JUGAR</span>
+                <span class="descripcion-jugar">
+                    Responde preguntas y consigue puntos
+                </span>
+            </button>
+
+            <article class="tarjeta-progreso">
+
+                <div class="cabecera-progreso">
+                    <div>
+                        <h2>Progreso actual</h2>
+                        <p id="texto-progreso-principal">
+                            0 de 5 preguntas respondidas
+                        </p>
+                    </div>
+
+                    <span id="porcentaje-principal">0 %</span>
+                </div>
+
+                <div class="barra-progreso">
+                    <div class="barra-relleno" id="barra-principal"></div>
+                </div>
+
+            </article>
+
+        </section>
+
+        <!-- PREGUNTAS -->
+        <section class="pantalla" id="pantalla-preguntas">
+
+            <article class="tarjeta-pregunta">
+
+                <p class="numero-pregunta" id="numero-pregunta">
+                    Pregunta 1 de 5
+                </p>
+
+                <h2 id="texto-pregunta">
+                    ¿Cuál es la capital de Francia?
+                </h2>
+
+                <div class="respuestas" id="contenedor-respuestas">
+                    <!-- Las respuestas se crean con JavaScript -->
+                </div>
+
+                <p class="resultado" id="resultado" aria-live="polite"></p>
+
+                <button class="boton-siguiente" id="boton-siguiente" type="button" disabled>
+                    SIGUIENTE PREGUNTA
+                </button>
+
+            </article>
+
+        </section>
+
+        <!-- LOGROS -->
+        <section class="pantalla pantalla-con-titulo" id="pantalla-logros">
+
+            <div class="encabezado-seccion">
+                <h2>LOGROS</h2>
+                <p>Completa retos para conseguir mejoras permanentes</p>
+            </div>
+
+            <div class="rejilla-tarjetas">
+
+                <article class="tarjeta logro">
+                    <h3>🏆 Principiante</h3>
+
+                    <p>Responde correctamente 10 preguntas</p>
+
+                    <strong id="progreso-principiante">
+                        Progreso: 0/10
+                    </strong>
+
+                    <div class="barra-progreso">
+                        <div
+                            class="barra-relleno"
+                            id="barra-principiante">
+                        </div>
+                    </div>
+
+                    <span class="recompensa">
+                        Recompensa permanente: +5 % de puntos
+                    </span>
+                </article>
+
+                <article class="tarjeta logro">
+                    <h3>🔥 Racha perfecta</h3>
+
+                    <p>Responde correctamente 5 preguntas seguidas</p>
+
+                    <strong id="progreso-racha">
+                        Progreso: 0/5
+                    </strong>
+
+                    <div class="barra-progreso">
+                        <div
+                            class="barra-relleno"
+                            id="barra-racha">
+                        </div>
+                    </div>
+
+                    <span class="recompensa">
+                        Recompensa permanente: una ayuda adicional
+                    </span>
+                </article>
+
+                <article class="tarjeta logro">
+                    <h3>⭐ Experto</h3>
+
+                    <p>Responde correctamente 100 preguntas</p>
+
+                    <strong id="progreso-experto">
+                        Progreso: 0/100
+                    </strong>
+
+                    <div class="barra-progreso">
+                        <div
+                            class="barra-relleno"
+                            id="barra-experto">
+                        </div>
+                    </div>
+
+                    <span class="recompensa">
+                        Recompensa permanente: +10 % de puntos
+                    </span>
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- TIENDA -->
+        <section class="pantalla pantalla-con-titulo" id="pantalla-tienda">
+
+            <div class="encabezado-seccion">
+                <h2>TIENDA</h2>
+                <p>Gasta tus puntos en mejoras temporales</p>
+            </div>
+
+            <p class="mensaje-tienda" id="mensaje-tienda" aria-live="polite"></p>
+
+            <div class="rejilla-tarjetas">
+
+                <article class="tarjeta producto">
+
+                    <h3>⚡ Puntos dobles</h3>
+
+                    <p>
+                        Consigue el doble de puntos durante las próximas
+                        5 preguntas.
+                    </p>
+
+                    <span class="precio">🪙 25,00 puntos</span>
+
+                    <button
+                        class="boton-comprar"
+                        type="button"
+                        data-producto="Puntos dobles"
+                        data-precio="25">
+                        COMPRAR
+                    </button>
+
+                </article>
+
+                <article class="tarjeta producto">
+
+                    <h3>❌ Eliminar respuesta</h3>
+
+                    <p>
+                        Elimina una respuesta incorrecta en la próxima
+                        pregunta.
+                    </p>
+
+                    <span class="precio">🪙 10,00 puntos</span>
+
+                    <button
+                        class="boton-comprar"
+                        type="button"
+                        data-producto="Eliminar respuesta"
+                        data-precio="10">
+                        COMPRAR
+                    </button>
+
+                </article>
+
+                <article class="tarjeta producto">
+
+                    <h3>🔄 Segunda oportunidad</h3>
+
+                    <p>
+                        Permite volver a responder una pregunta fallada.
+                    </p>
+
+                    <span class="precio">🪙 20,00 puntos</span>
+
+                    <button
+                        class="boton-comprar"
+                        type="button"
+                        data-producto="Segunda oportunidad"
+                        data-precio="20">
+                        COMPRAR
+                    </button>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- MENÚ INFERIOR -->
+        <nav class="menu-inferior" aria-label="Navegación principal">
+
+            <button
+                class="boton-menu"
+                id="menu-preguntas"
+                type="button"
+                data-pantalla="pantalla-preguntas">
+
+                <span>❓</span>
+                <span>PREGUNTAS</span>
+            </button>
+
+            <button
+                class="boton-menu"
+                id="menu-logros"
+                type="button"
+                data-pantalla="pantalla-logros">
+
+                <span>🏆</span>
+                <span>LOGROS</span>
+            </button>
+
+            <button
+                class="boton-menu"
+                id="menu-tienda"
+                type="button"
+                data-pantalla="pantalla-tienda">
+
+                <span>🛒</span>
+                <span>TIENDA</span>
+            </button>
+
+        </nav>
+
+        <!-- VENTANA DE CONFIGURACIÓN -->
+        <div class="modal oculto" id="modal-configuracion">
+
+            <div class="contenido-modal">
+
+                <button
+                    class="cerrar-modal"
+                    id="cerrar-configuracion"
+                    type="button"
+                    aria-label="Cerrar">
+                    ×
+                </button>
+
+                <h2>Configuración</h2>
+
+                <label class="opcion-configuracion">
+                    <span>Sonido</span>
+                    <input type="checkbox" checked>
+                </label>
+
+                <label class="opcion-configuracion">
+                    <span>Música</span>
+                    <input type="checkbox" checked>
+                </label>
+
+                <button class="boton-reiniciar" id="boton-reiniciar" type="button">
+                    Reiniciar partida
+                </button>
+
+            </div>
+
         </div>
 
-        <h2 id="pregunta"></h2>
+    </main>
 
-        <div id="respuestas"></div>
-
-    </section>
-
-    <!-- Resultados -->
-    <section id="resultado" class="oculto">
-
-        <h2>Partida finalizada</h2>
-
-        <p id="textoResultado"></p>
-
-        <button onclick="reiniciarJuego()">
-            Volver a jugar
-        </button>
-
-    </section>
-
-    <script src="app.js"></script>
+    <script src="script.js"></script>
 
 </body>
 </html>
