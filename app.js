@@ -16,7 +16,37 @@ const QUESTION_BANK = {
         { q: '¿Qué palabra declara una constante en JavaScript?', a: ['var', 'const', 'static', 'final'], correct: 1 },
         { q: '¿Cuál es la extensión habitual de una hoja de estilos?', a: ['.html', '.java', '.css', '.sql'], correct: 2 },
         { q: '¿Qué significa DOM?', a: ['Data Object Mode', 'Document Object Model', 'Digital Order Map', 'Display Object Method'], correct: 1 },
-        { q: '¿Qué valor booleano representa lo contrario de true?', a: ['null', '0', 'undefined', 'false'], correct: 3 }
+        { q: '¿Qué valor booleano representa lo contrario de true?', a: ['null', '0', 'undefined', 'false'], correct: 3 }, 
+        { q: '¿Qué significa HTML?', a: ['HyperText Markup Language', 'HighText Machine Language', 'Hyper Transfer Main Language', 'Home Tool Markup Language'], correct: 0 },
+        { q: '¿Qué tipo de lenguaje es Python?', a: ['Lenguaje de bajo nivel', 'Lenguaje de alto nivel', 'Lenguaje máquina', 'Lenguaje ensamblador'], correct: 1 },
+        { q: '¿Qué símbolo se utiliza para comentarios de una línea en Python?', a: ['//', '/*', '#', '--'], correct: 2 },
+        { q: '¿Qué significa CSS?', a: ['Computer Style System', 'Cascading Style Sheets', 'Creative Style Software', 'Code Styling System'], correct: 1 },
+        { q: '¿Qué es una variable?', a: ['Un tipo de ordenador', 'Un espacio donde almacenar datos', 'Un error del programa', 'Un lenguaje de programación'], correct: 1 },
+        { q: '¿Qué función se utiliza para mostrar texto en Python?', a: ['print()', 'show()', 'displayText()', 'echoText()'], correct: 0 },
+        { q: '¿Qué significa CPU?', a: ['Central Processing Unit', 'Computer Personal Unit', 'Central Program Utility', 'Control Processing User'], correct: 0 },
+        { q: '¿Qué es un bucle?', a: ['Un error de sintaxis', 'Una repetición de instrucciones', 'Una variable', 'Un archivo'], correct: 1 },
+        { q: '¿Qué lenguaje se utiliza principalmente para añadir interactividad a páginas web?', a: ['SQL', 'JavaScript', 'HTML', 'XML'], correct: 1 },
+        { q: '¿Qué significa IDE?', a: ['Integrated Development Environment', 'Internet Data Engine', 'Internal Digital Editor', 'Integrated Design Element'], correct: 0 },
+        { q: '¿Qué operador se utiliza para comparar igualdad en Python?', a: ['=', '!=', '==', '==='], correct: 2 },
+        { q: '¿Qué es un algoritmo?', a: ['Un ordenador', 'Una secuencia de pasos para resolver un problema', 'Un programa antivirus', 'Una base de datos'], correct: 1 },
+        { q: '¿Qué lenguaje se utiliza habitualmente para gestionar bases de datos?', a: ['SQL', 'CSS', 'HTML', 'Photoshop'], correct: 0 },
+        { q: '¿Qué significa bug en programación?', a: ['Una función', 'Un error en el programa', 'Una actualización', 'Una variable'], correct: 1 },
+        { q: '¿Qué extensión suelen tener los archivos de Python?', a: ['.html', '.java', '.py', '.css'], correct: 2 },
+        { q: '¿Qué es una función?', a: ['Un bloque de código reutilizable', 'Un tipo de teclado', 'Un error', 'Un archivo de imagen'], correct: 0 },
+        { q: '¿Qué es JavaScript?', a: ['Un sistema operativo', 'Un lenguaje de programación', 'Una base de datos', 'Un navegador'], correct: 1 },
+        { q: '¿Qué hace una sentencia IF?', a: ['Repite siempre el código', 'Comprueba una condición', 'Borra archivos', 'Cierra el programa'], correct: 1 },
+        { q: '¿Qué es Git?', a: ['Un lenguaje de programación', 'Un sistema de control de versiones', 'Un navegador', 'Un antivirus'], correct: 1 },
+        { q: '¿Qué significa RAM?', a: ['Random Access Memory', 'Read Access Machine', 'Real Application Module', 'Remote Access Memory'], correct: 0 },
+        { q: '¿Qué es un array?', a: ['Una colección de elementos', 'Un procesador', 'Un tipo de virus', 'Un sistema operativo'], correct: 0 },
+        { q: '¿Qué lenguaje creó Microsoft para desarrollo de aplicaciones y otros proyectos?', a: ['C#', 'Ruby', 'Swift', 'Kotlin'], correct: 0 },
+        { q: '¿Qué hace el operador % en Python?', a: ['Multiplica', 'Divide y devuelve el resto', 'Suma', 'Resta'], correct: 1 },
+        { q: '¿Qué es el código fuente?', a: ['El código escrito por los programadores', 'El hardware del ordenador', 'Un archivo de música', 'Un programa antivirus'], correct: 0 },
+        { q: '¿Qué significa API?', a: ['Application Programming Interface', 'Advanced Program Internet', 'Automatic Processing Input', 'Application Personal Information'], correct: 0 },
+        { q: '¿Qué es un lenguaje de programación compilado?', a: ['Uno que se traduce a otro formato antes de ejecutarse', 'Uno que no utiliza código', 'Uno que solo funciona en internet', 'Uno que no necesita instrucciones'], correct: 0 },
+        { q: '¿Qué devuelve normalmente len() en Python?', a: ['El último elemento', 'La longitud de un objeto', 'El primer elemento', 'El tipo de variable'], correct: 1 },
+        { q: '¿Qué es un booleano?', a: ['Un número decimal', 'Un texto', 'Un valor verdadero o falso', 'Una lista'], correct: 2 },
+        { q: '¿Qué significa JSON?', a: ['JavaScript Object Notation', 'Java Standard Online Network', 'Joint System Object Name', 'Java Source Open Network'], correct: 0 },
+        { q: '¿Qué es el backend de una aplicación?', a: ['La parte visual que ve el usuario', 'La parte interna que gestiona la lógica y los datos', 'El diseño del logotipo', 'El menú principal'], correct: 1 }
     ],
 
     videojuegos: [
@@ -29,8 +59,39 @@ const QUESTION_BANK = {
         { q: '¿Cuál de estos es un motor de videojuegos?', a: ['Unity', 'Excel', 'Chrome', 'Git'], correct: 0 },
         { q: '¿Qué significa NPC?', a: ['New Player Control', 'Non-Player Character', 'Network Play Code', 'Next Power Card'], correct: 1 },
         { q: '¿Qué consola pertenece a Sony?', a: ['Xbox', 'Switch', 'PlayStation', 'Dreamcast'], correct: 2 },
-        { q: '¿Qué personaje protagoniza la saga God of War?', a: ['Kratos', 'Cloud', 'Doomguy', 'Master Chief'], correct: 0 }
+        { q: '¿Qué personaje protagoniza la saga God of War?', a: ['Kratos', 'Cloud', 'Doomguy', 'Master Chief'], correct: 0 },
+        { q: '¿Cómo se llama el protagonista de The Legend of Zelda?', a: ['Zelda', 'Link', 'Ganondorf', 'Mario'], correct: 1 },
+        { q: '¿En qué año salió Minecraft oficialmente?', a: ['2009', '2010', '2011', '2013'], correct: 2 },
+        { q: '¿Qué empresa creó PlayStation?', a: ['Nintendo', 'Microsoft', 'Sony', 'Sega'], correct: 2 },
+        { q: '¿Cómo se llama el hermano de Mario?', a: ['Wario', 'Luigi', 'Toad', 'Yoshi'], correct: 1 },
+        { q: '¿En qué juego aparece el personaje Kratos?', a: ["Assassin's Creed", 'God of War', 'Dark Souls', 'The Witcher'], correct: 1 },
+        { q: '¿Qué significa NPC?', a: ['Non-Player Character', 'New Player Control', 'Next Personal Computer', 'Network Player Console'], correct: 0 },
+        { q: '¿Cuál es el objetivo principal de Fortnite Battle Royale?', a: ['Construir ciudades', 'Ser el último jugador o equipo en pie', 'Resolver operaciones matemáticas', 'Conducir coches'], correct: 1 },
+        { q: '¿Qué compañía desarrolló Pokémon?', a: ['Capcom', 'Game Freak', 'Ubisoft', 'Rockstar'], correct: 1 },
+        { q: '¿Cómo se llama la ciudad principal de Grand Theft Auto V?', a: ['Vice City', 'Los Santos', 'Liberty City', 'San Fierro'], correct: 1 },
+        { q: "¿Qué personaje es conocido por decir «It's-a me!»?", a: ['Sonic', 'Mario', 'Kirby', 'Donkey Kong'], correct: 1 },
+        { q: '¿Qué género es Counter-Strike 2?', a: ['RPG', 'Shooter táctico', 'Simulador', 'Plataformas'], correct: 1 },
+        { q: '¿Cómo se llama el protagonista de Red Dead Redemption 2?', a: ['John Marston', 'Arthur Morgan', 'Dutch van der Linde', 'Micah Bell'], correct: 1 },
+        { q: '¿Qué compañía desarrolló League of Legends?', a: ['Valve', 'Riot Games', 'Blizzard', 'EA'], correct: 1 },
+        { q: '¿Cuál es la moneda de Fortnite?', a: ['Robux', 'V-Bucks', 'Minecoins', 'FIFA Points'], correct: 1 },
+        { q: '¿Qué personaje de videojuegos es un erizo azul?', a: ['Crash', 'Sonic', 'Tails', 'Knuckles'], correct: 1 },
+        { q: '¿En qué saga aparece el personaje Master Chief?', a: ['Halo', 'Destiny', 'Doom', 'Gears of War'], correct: 0 },
+        { q: '¿Qué estudio creó The Witcher 3?', a: ['Bethesda', 'CD Projekt Red', 'Naughty Dog', 'FromSoftware'], correct: 1 },
+        { q: '¿Qué juego tiene como protagonista a Steve por defecto?', a: ['Terraria', 'Minecraft', 'Roblox', 'Rust'], correct: 1 },
+        { q: '¿Qué significa FPS cuando hablamos de un género de videojuegos?', a: ['First Person Shooter', 'Fast Player System', 'Final Playing Strategy', 'Free Personal Server'], correct: 0 },
+        { q: '¿En qué videojuego aparece la isla de Tsushima?', a: ['Ghost of Tsushima', 'Sekiro', 'Elden Ring', "Assassin's Creed Valhalla"], correct: 0 },
+        { q: '¿Qué empresa creó la saga Halo originalmente?', a: ['Bungie', 'Rockstar', 'Nintendo', 'Square Enix'], correct: 0 },
+        { q: '¿Cómo se llama el protagonista jugable de Hollow Knight?', a: ['The Knight', 'Hornet', 'Grimm', 'Zote'], correct: 0 },
+        { q: '¿Qué juego está ambientado en el mundo de Teyvat?', a: ['Honkai: Star Rail', 'Genshin Impact', 'Final Fantasy XVI', 'Diablo IV'], correct: 1 },
+        { q: '¿Qué tipo de juego es Rocket League?', a: ['Fútbol con coches', 'Carreras de motos', 'Simulador de vuelo', 'Juego de cartas'], correct: 0 },
+        { q: '¿En qué saga aparece el personaje Lara Croft?', a: ['Uncharted', 'Tomb Raider', 'Resident Evil', 'Silent Hill'], correct: 1 },
+        { q: '¿Qué juego desarrolló FromSoftware y ganó mucha popularidad en 2022?', a: ['Elden Ring', 'Skyrim', 'Cyberpunk 2077', 'Hogwarts Legacy'], correct: 0 },
+        { q: '¿Cómo se llama el villano principal de la saga Super Mario?', a: ['Bowser', 'Waluigi', 'Donkey Kong', 'King Boo'], correct: 0 },
+        { q: '¿Qué juego tiene personajes llamados Crewmates e Impostors?', a: ['Fall Guys', 'Among Us', 'Overwatch', 'Valorant'], correct: 1 },
+        { q: '¿Qué compañía desarrolló The Last of Us?', a: ['Insomniac Games', 'Naughty Dog', 'Ubisoft', 'Mojang'], correct: 1 },
+        { q: '¿Cuál de estos juegos es un battle royale?', a: ['Stardew Valley', 'Apex Legends', 'The Sims 4', 'Portal 2'], correct: 1 }
     ],
+
 
     cultura: [
         { q: '¿Cuál es la capital de Francia?', a: ['Madrid', 'París', 'Roma', 'Lisboa'], correct: 1 },
@@ -42,9 +103,57 @@ const QUESTION_BANK = {
         { q: '¿Cuál es la fórmula química del agua?', a: ['CO2', 'H2O', 'O2', 'NaCl'], correct: 1 },
         { q: '¿Cuántos lados tiene un hexágono?', a: ['5', '6', '7', '8'], correct: 1 },
         { q: '¿En qué país se encuentra la ciudad de Tokio?', a: ['China', 'Corea del Sur', 'Japón', 'Tailandia'], correct: 2 },
-        { q: '¿Qué instrumento mide la temperatura?', a: ['Barómetro', 'Termómetro', 'Anemómetro', 'Cronómetro'], correct: 1 }
+        { q: '¿Qué instrumento mide la temperatura?', a: ['Barómetro', 'Termómetro', 'Anemómetro', 'Cronómetro'], correct: 1 },
+        { q: '¿Cuál es la capital de Australia?', a: ['Sídney', 'Melbourne', 'Canberra', 'Perth'], correct: 2 },
+        { q: '¿Cuántos planetas hay en el sistema solar?', a: ['7', '8', '9', '10'], correct: 1 },
+        { q: '¿Quién pintó la Mona Lisa?', a: ['Pablo Picasso', 'Leonardo da Vinci', 'Vincent van Gogh', 'Salvador Dalí'], correct: 1 },
+        { q: '¿Cuál es el océano más grande del mundo?', a: ['Atlántico', 'Índico', 'Ártico', 'Pacífico'], correct: 3 },
+        { q: '¿En qué continente está Egipto?', a: ['Asia', 'África', 'Europa', 'América'], correct: 1 },
+        { q: '¿Cuál es el animal terrestre más rápido?', a: ['León', 'Guepardo', 'Tigre', 'Caballo'], correct: 1 },
+        { q: '¿Quién escribió Don Quijote de la Mancha?', a: ['Federico García Lorca', 'Miguel de Cervantes', 'Lope de Vega', 'Antonio Machado'], correct: 1 },
+        { q: '¿Cuál es el símbolo químico del oro?', a: ['Ag', 'Au', 'Fe', 'O'], correct: 1 },
+        { q: '¿Cuántos lados tiene un hexágono?', a: ['5', '6', '7', '8'], correct: 1 },
+        { q: '¿Cuál es el país más grande del mundo por superficie?', a: ['Canadá', 'China', 'Rusia', 'Estados Unidos'], correct: 2 },
+        { q: '¿Qué planeta es conocido como el planeta rojo?', a: ['Venus', 'Marte', 'Júpiter', 'Saturno'], correct: 1 },
+        { q: '¿En qué año llegó el ser humano a la Luna por primera vez?', a: ['1959', '1965', '1969', '1972'], correct: 2 },
+        { q: '¿Cuál es el idioma más hablado del mundo si contamos hablantes nativos?', a: ['Inglés', 'Español', 'Chino mandarín', 'Francés'], correct: 2 },
+        { q: '¿Qué órgano bombea la sangre por el cuerpo?', a: ['Pulmón', 'Cerebro', 'Corazón', 'Hígado'], correct: 2 },
+        { q: '¿Cuál es la montaña más alta del mundo sobre el nivel del mar?', a: ['K2', 'Everest', 'Kilimanjaro', 'Mont Blanc'], correct: 1 },
+        { q: '¿Quién fue el primer presidente de Estados Unidos?', a: ['Abraham Lincoln', 'George Washington', 'Thomas Jefferson', 'John Adams'], correct: 1 },
+        { q: '¿Cuántos colores tiene tradicionalmente el arcoíris?', a: ['5', '6', '7', '8'], correct: 2 },
+        { q: '¿Qué gas absorben las plantas principalmente durante la fotosíntesis?', a: ['Oxígeno', 'Nitrógeno', 'Dióxido de carbono', 'Hidrógeno'], correct: 2 },
+        { q: '¿Cuál es la capital de Japón?', a: ['Kioto', 'Osaka', 'Tokio', 'Hiroshima'], correct: 2 },
+        { q: '¿Quién descubrió la penicilina?', a: ['Albert Einstein', 'Alexander Fleming', 'Isaac Newton', 'Marie Curie'], correct: 1 },
+        { q: '¿Cuántos minutos tiene una hora?', a: ['50', '60', '70', '100'], correct: 1 },
+        { q: '¿Cuál es el metal líquido a temperatura ambiente?', a: ['Hierro', 'Mercurio', 'Cobre', 'Aluminio'], correct: 1 },
+        { q: '¿En qué país se encuentra la Torre Eiffel?', a: ['Italia', 'Francia', 'Alemania', 'Bélgica'], correct: 1 },
+        { q: '¿Qué instrumento mide la temperatura?', a: ['Barómetro', 'Termómetro', 'Cronómetro', 'Anemómetro'], correct: 1 },
+        { q: '¿Cuál es el río más largo de África?', a: ['Amazonas', 'Nilo', 'Congo', 'Zambeze'], correct: 1 },
+        { q: '¿Qué deporte se juega en Wimbledon?', a: ['Fútbol', 'Tenis', 'Golf', 'Rugby'], correct: 1 },
+        { q: '¿Cuántos huesos tiene aproximadamente un adulto?', a: ['106', '206', '306', '406'], correct: 1 },
+        { q: '¿Cuál es el país de origen del sushi?', a: ['China', 'Japón', 'Corea del Sur', 'Tailandia'], correct: 1 },
+        { q: '¿Qué científico formuló la teoría de la relatividad?', a: ['Isaac Newton', 'Galileo Galilei', 'Albert Einstein', 'Nikola Tesla'], correct: 2 },
+        { q: '¿Cuál es el continente más pequeño por superficie en el modelo de siete continentes?', a: ['Europa', 'Antártida', 'Australia', 'América del Sur'], correct: 2 }
     ]
 };
+
+//Aleatoriedad en las preguntas
+const QUESTIONS_PER_GAME = 20;
+
+function seleccionarPreguntasAleatorias(categoria) {
+    // Obtener las 40 preguntas de la categoría
+    const preguntas = [...QUESTION_BANK[categoria]];
+
+    // Mezclar las preguntas aleatoriamente
+    for (let i = preguntas.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+
+        [preguntas[i], preguntas[j]] = [preguntas[j], preguntas[i]];
+    }
+
+    // Devolver 20 preguntas sin repetir
+    return preguntas.slice(0, QUESTIONS_PER_GAME);
+}
 
 const CATEGORY_NAMES = {
     programacion: 'Programación',
@@ -63,6 +172,7 @@ const DEFAULT_STATE = {
     category: 'programacion',
     questionIndex: 0,
     answeredInCycle: [],
+    gameQuestions: [],
     correctInCycle: 0,
     totalCorrect: 0,
     currentStreak: 0,
@@ -91,6 +201,31 @@ const $$ = selector => [...document.querySelectorAll(selector)];
 function newDefaultState() {
     return JSON.parse(JSON.stringify(DEFAULT_STATE));
 }
+
+
+function startNewGame(categoria = state.category) {
+    if (!QUESTION_BANK[categoria]) return;
+
+    state.category = categoria;
+
+    // Seleccionar 20 preguntas de las 40
+    state.gameQuestions = seleccionarPreguntasAleatorias(categoria);
+
+    // Reiniciar la partida
+    state.questionIndex = 0;
+    state.answeredInCycle = [];
+    state.correctInCycle = 0;
+    state.currentAttempt = null;
+
+    questionLocked = false;
+    timeLeft = QUESTION_TIME;
+    stopQuestionTimer();
+
+    saveState();
+    updateHomeProgress();
+    showScreen('questions');
+}
+
 
 function loadState() {
     try {
@@ -142,29 +277,44 @@ function updateTimerDisplay() {
     display.classList.toggle('low-time', timeLeft <= 5);
 }
 
+
 function startQuestionTimer() {
     stopQuestionTimer();
 
     const attempt = getCurrentAttempt();
 
-    if (attempt.answered) return;
+    if (attempt.answered) {
+        updateTimerDisplay();
+        return;
+    }
 
-    updateTimerDisplay();
+    // Establecer el tiempo límite solo una vez
+    if (attempt.deadline === null || attempt.deadline === undefined) {
+        attempt.deadline = Date.now() + QUESTION_TIME * 1000;
+        saveState();
+    }
 
-    timerInterval = setInterval(() => {
-        if (!screens.questions.classList.contains('active')) {
-            stopQuestionTimer();
-            return;
-        }
+    function actualizarTiempo() {
+        const millisecondsLeft = attempt.deadline - Date.now();
 
-        timeLeft--;
+        timeLeft = Math.max(
+            0,
+            Math.ceil(millisecondsLeft / 1000)
+        );
+
         updateTimerDisplay();
 
         if (timeLeft <= 0) {
             stopQuestionTimer();
             timeExpired();
         }
-    }, 1000);
+    }
+
+    actualizarTiempo();
+
+    if (!attempt.answered) {
+        timerInterval = setInterval(actualizarTiempo, 250);
+    }
 }
 
 function timeExpired() {
@@ -173,11 +323,12 @@ function timeExpired() {
     const attempt = getCurrentAttempt();
     if (attempt.answered) return;
 
-    const question =
-        QUESTION_BANK[state.category][state.questionIndex];
+    const question = state.gameQuestions[state.questionIndex];
 
     attempt.answered = true;
     attempt.selected = null;
+    attempt.timedOut = true;
+    timeLeft = 0;
     questionLocked = true;
 
     state.currentStreak = 0;
@@ -238,8 +389,9 @@ function updatePoints() {
 
 function showScreen(name) {
     // Comprobar si existe la pantalla
-    if (name !== 'questions') {
-    stopQuestionTimer();
+    if (name === 'questions' && state.gameQuestions.length === 0) {
+    startNewGame();
+    return;
 }
     const screen = screens[name];
 
@@ -302,9 +454,11 @@ function showScreen(name) {
 // ==========================================
 
 function updateHomeProgress() {
-    const total = QUESTION_BANK[state.category].length;
+    const total = state.gameQuestions.length;
     const completed = state.answeredInCycle.length;
-    const percent = Math.round((completed / total) * 100);
+    const percent = total
+    ? Math.round((completed / total) * 100)
+    : 0;
 
     if ($('#homeProgressText')) {
         $('#homeProgressText').textContent =
@@ -347,7 +501,9 @@ function getCurrentAttempt() {
             eliminatedIndex: null,
             eliminationApplied: false,
             secondChanceUsed: false,
-            earned: 0
+            earned: 0,
+            deadline: null,
+            timedOut: false
         };
     }
 
@@ -355,7 +511,7 @@ function getCurrentAttempt() {
 }
 
 function renderQuestion() {
-    const questions = QUESTION_BANK[state.category];
+    const questions = state.gameQuestions;
 
     if (!questions) return;
 
@@ -465,9 +621,12 @@ function renderQuestion() {
                 `¡Respuesta correcta! +${formatPoints(attempt.earned)} puntos`;
             result.classList.add('correct');
         } else {
-            result.textContent = 'Respuesta incorrecta';
-            result.classList.add('wrong');
-        }
+    result.textContent = attempt.timedOut
+        ? '¡Se acabó el tiempo!'
+        : 'Respuesta incorrecta';
+
+    result.classList.add('wrong');
+}
     } else if (attempt.secondChanceUsed) {
         result.textContent =
             'Tienes una segunda oportunidad. Inténtalo otra vez.';
@@ -486,8 +645,12 @@ function answerQuestion(selectedIndex) {
 
     if (questionLocked || attempt.answered) return;
 
-    const question =
-        QUESTION_BANK[state.category][state.questionIndex];
+    if (attempt.deadline && Date.now() >= attempt.deadline) {
+    timeExpired();
+    return;
+}
+
+    const question = state.gameQuestions[state.questionIndex];
 
     const selectedButton =
         $(`.answer-btn[data-index="${selectedIndex}"]`);
@@ -610,7 +773,7 @@ function finishQuestionAttempt() {
 // ==========================================
 
 function nextQuestion() {
-    const total = QUESTION_BANK[state.category].length;
+    const total = state.gameQuestions.length;
     const attempt = getCurrentAttempt();
 
     // No avanzar hasta contestar
@@ -680,7 +843,7 @@ function createResultsScreen() {
 }
 
 function renderResults() {
-    const total = QUESTION_BANK[state.category].length;
+    const total = state.gameQuestions.length;
 
     $('#finalScore').textContent =
         `Has acertado ${state.correctInCycle} de ${total} preguntas.`;
@@ -690,17 +853,7 @@ function renderResults() {
 }
 
 function replayGame() {
-    state.questionIndex = 0;
-    state.answeredInCycle = [];
-    state.correctInCycle = 0;
-    state.currentAttempt = null;
-
-    questionLocked = false;
-
-    saveState();
-    updateHomeProgress();
-
-    showScreen('questions');
+    startNewGame(state.category);
 }
 
 // ==========================================
@@ -932,6 +1085,8 @@ function setCategory(category) {
     if (!QUESTION_BANK[category]) return;
 
     state.category = category;
+    state.gameQuestions = [];
+    stopQuestionTimer();
     state.questionIndex = 0;
     state.answeredInCycle = [];
     state.correctInCycle = 0;
@@ -985,7 +1140,13 @@ function closeResetConfirmation() {
 }
 
 function resetGame() {
+    stopQuestionTimer();
+
     state = newDefaultState();
+
+    questionLocked = false;
+    timeLeft = QUESTION_TIME;
+    updateTimerDisplay();
 
     saveState();
 
@@ -1067,8 +1228,8 @@ function initializeGame() {
     }
 
     $('#playBtn').addEventListener('click', () => {
-        $('#bottomNav')?.classList.remove('hidden');
-        showScreen('questions');
+    $('#bottomNav')?.classList.remove('hidden');
+    startNewGame();
     });
 
     $('#nextBtn').addEventListener('click', nextQuestion);
