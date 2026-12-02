@@ -122,6 +122,80 @@ let state = loadState();
 let questionLocked = false;
 let toastTimer;
 
+// TEMPORIZADOR
+const QUESTION_TIME = 20;
+let timeLeft = QUESTION_TIME;
+let timerInterval = null;
+
+function stopQuestionTimer() {
+    if (timerInterval !== null) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+    }
+}
+
+function updateTimerDisplay() {
+    const display = $('#timerDisplay');
+    if (!display) return;
+
+    display.textContent = `⏱️ Tiempo: ${timeLeft} s`;
+    display.classList.toggle('low-time', timeLeft <= 5);
+}
+
+function startQuestionTimer() {
+    stopQuestionTimer();
+
+    const attempt = getCurrentAttempt();
+
+    if (attempt.answered) return;
+
+    updateTimerDisplay();
+
+    timerInterval = setInterval(() => {
+        if (!screens.questions.classList.contains('active')) {
+            stopQuestionTimer();
+            return;
+        }
+
+        timeLeft--;
+        updateTimerDisplay();
+
+        if (timeLeft <= 0) {
+            stopQuestionTimer();
+            timeExpired();
+        }
+    }, 1000);
+}
+
+function timeExpired() {
+    if (questionLocked) return;
+
+    const attempt = getCurrentAttempt();
+    if (attempt.answered) return;
+
+    const question =
+        QUESTION_BANK[state.category][state.questionIndex];
+
+    attempt.answered = true;
+    attempt.selected = null;
+    questionLocked = true;
+
+    state.currentStreak = 0;
+
+    const correctButton =
+        $(`.answer-btn[data-index="${question.correct}"]`);
+
+    if (correctButton) {
+        correctButton.classList.add('correct');
+    }
+
+    const result = $('#resultMessage');
+    result.textContent = '¡Se acabó el tiempo!';
+    result.className = 'result-message wrong';
+
+    finishQuestionAttempt();
+}
+
 const screens = {
     home: $('#homeScreen'),
     questions: $('#questionsScreen'),
@@ -164,6 +238,9 @@ function updatePoints() {
 
 function showScreen(name) {
     // Comprobar si existe la pantalla
+    if (name !== 'questions') {
+    stopQuestionTimer();
+}
     const screen = screens[name];
 
     if (!screen) {
@@ -352,6 +429,7 @@ function renderQuestion() {
 
         state.upgrades.eliminate--;
         saveState();
+        
 
         showToast('Se ha eliminado una respuesta incorrecta');
     }
@@ -396,6 +474,7 @@ function renderQuestion() {
     }
 
     saveState();
+    startQuestionTimer();
 }
 
 // ==========================================
@@ -505,6 +584,7 @@ function answerQuestion(selectedIndex) {
 // ==========================================
 
 function finishQuestionAttempt() {
+    stopQuestionTimer();
     $$('.answer-btn').forEach(button => {
         button.disabled = true;
     });
@@ -543,6 +623,7 @@ function nextQuestion() {
 
     state.questionIndex++;
     state.currentAttempt = null;
+    timeLeft = QUESTION_TIME;
 
     saveState();
     renderQuestion();
@@ -576,6 +657,11 @@ function createResultsScreen() {
                     class="buy-button">
                     VOLVER A JUGAR
                 </button>
+
+                <button id="menuBtn" type="button"
+                    class="buy-button">
+                    VOLVER AL MENÚ
+                </button>
             </div>
         `;
 
@@ -585,6 +671,12 @@ function createResultsScreen() {
     screens.results = screen;
 
     $('#replayBtn')?.addEventListener('click', replayGame);
+
+    $('#menuBtn')?.addEventListener('click', () => {
+        stopQuestionTimer();
+        $('#bottomNav')?.classList.add('hidden');
+        showScreen('home');
+    });
 }
 
 function renderResults() {
@@ -844,6 +936,7 @@ function setCategory(category) {
     state.answeredInCycle = [];
     state.correctInCycle = 0;
     state.currentAttempt = null;
+    timeLeft = QUESTION_TIME;
 
     questionLocked = false;
 

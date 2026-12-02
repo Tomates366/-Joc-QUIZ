@@ -106,6 +106,25 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--yellow); ou
 .question-card { width: min(800px, 100%); min-height: 500px; margin: 55px auto 0; padding: 40px; text-align: center; }
 .question-topline { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); font-weight: 700; }
 .category-badge { padding: 7px 12px; border-radius: 999px; background: var(--secondary); font-size: 12px; }
+.timer-display {
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: var(--secondary);
+  color: var(--yellow);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.timer-display.low-time {
+  background: var(--red);
+  color: var(--white);
+  animation: timerPulse 0.6s infinite alternate;
+}
+
+@keyframes timerPulse {
+  from { opacity: 1; }
+  to { opacity: 0.65; }
+}
 .question-card h2 { margin: 36px auto 30px; font-size: clamp(23px, 4vw, 28px); }
 .answers-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
 .answer-btn {
