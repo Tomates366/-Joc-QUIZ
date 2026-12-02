@@ -942,6 +942,7 @@ function showToast(message) {
 // ==========================================
 
 function initializeGame() {
+    createResultsScreen();
     // Comprobar estructura principal del HTML
     const requiredIds = [
         'homeScreen',
