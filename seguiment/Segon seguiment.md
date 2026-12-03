@@ -30,10 +30,24 @@ En este segundo seguimiento estamos implementando el mokup creado en el primer s
         Actualmente tenemos tres categorias de preguntas en el juego, estas tematicas son videojuego, cultura general y programacion.
 
     - Control de puntuación y tiempo de las preguntas.
-    - Gestión de las acciones del usuario.
+    
+    Esta implementado un cronometro de 20 segundos donde en acabar el tiempo la pregunta es contada como incorrecta i muestra que respuesta era la correcta
 
+    
 ## Webs a presentar
-  - Sistema de acceso + mostrar opciones (tipos de juego).
-  - Página principal de los juegos (gestión de preguntas).
-  - Web de presentación de resultados.
-  - Sistema para volver a jugar.
+1. Sistema de acceso + mostrar opciones (tipos de juego).
+
+    ![opciones](/captures/Segon%20seguiment/opciones.png)
+
+2. Página principal de los juegos (gestión de preguntas).
+
+    En la gestion de preguntas se ha añadido un cumulo de 30 preguntas adicionales a las que habia previamente para poder ir rotando preguntas en cada intento de forma aleatoria (en total hay 40 preguntas por cada categoria)
+    
+    ![pregunta1](/captures/Segon%20seguiment/pregunta1.png)
+    ![pregunta2](/captures/Segon%20seguiment/pregunta2.png)
+
+
+3. Web de presentación de resultados Sistema para volver a jugar.
+
+    Hemos implementado un boton para volver al menu principal una vez acabes el intento 
+    ![menu](/captures/Segon%20seguiment/volver_menu.png)
