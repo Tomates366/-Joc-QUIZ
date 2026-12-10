@@ -222,3 +222,56 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--yellow); ou
   .nav-btn span { display: block; font-size: 10px; margin-top: 4px; }
   .confirm-actions { grid-template-columns: 1fr; }
 }
+
+#languageSelect {
+  width: 160px;
+  max-width: 100%;
+  min-height: 42px;
+
+
+  padding: 10px 12px;
+
+
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 12px;
+
+
+  background: var(--secondary);
+  color: var(--white);
+
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+
+
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+
+#languageSelect:hover {
+  border-color: var(--cyan);
+  background: #304b96;
+}
+
+
+#languageSelect:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 3px;
+}
+
+
+#languageSelect option {
+  background: var(--card);
+  color: var(--white);
+}
+
+
+@media (max-width: 580px) {
+  #languageSelect {
+    width: 145px;
+    font-size: 13px;
+    padding: 9px;
+  }
+}
